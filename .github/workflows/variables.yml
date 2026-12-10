@@ -1,0 +1,23 @@
+name: Variables
+
+on: [push]
+
+env:
+    WORKFLOW_VAR: "Ich gelte im ganzen Workflow"
+
+jobs:
+    job_a:
+        runs-on: ubuntu-latest
+        env:
+            JOB_VAR: "Ich gelte nur in job_a"
+        steps:
+            - run: |
+                echo "WORKFLOW_VAR: $WORKFLOW_VAR"
+                echo "JOB_VAR: $JOB_VAR"
+
+    job_b:
+        runs-on: ubuntu-latest
+        steps:
+            - run: |
+                echo "WORKFLOW_VAR: $WORKFLOW_VAR"
+                echo "JOB_VAR: $JOB_VAR"
