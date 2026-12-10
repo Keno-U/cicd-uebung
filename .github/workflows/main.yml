@@ -1,0 +1,10 @@
+name: Main
+
+on: [push]
+
+jobs:
+    call_workflow_1:
+        uses: ./.github/workflows/workflow_1.yml
+
+    call_workflow_2:
+        uses: ./.github/workflows/workflow_2.yml
