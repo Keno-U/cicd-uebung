@@ -1,0 +1,21 @@
+name: Info
+
+on: [push]
+
+jobs:
+    show_info:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Ausgabe mit Context
+              run: |
+                echo "Repository: ${{ github.repository }}"
+                echo "Branch:     ${{ github.ref_name }}"
+                echo "Workflow:   ${{ github.workflow }}"
+                echo "Job:        ${{ github.job }}"
+
+            - name: Ausgabe mit Umgebungsvariablen
+              run: |
+                echo "Repository: $GITHUB_REPOSITORY"
+                echo "Branch:     $GITHUB_REF_NAME"
+                echo "Workflow:   $GITHUB_WORKFLOW"
+                echo "Job:        $GITHUB_JOB"
