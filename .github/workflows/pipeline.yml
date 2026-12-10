@@ -1,0 +1,22 @@
+name: Pipeline
+
+on: [push]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "Build auf Branch ${{ github.ref_name }}"
+
+    test:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "Test auf Branch ${{ github.ref_name }}"
+
+    deployment:
+        needs: test
+        if: github.ref_name == 'deployment'
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "Deployment auf Branch ${{ github.ref_name }}"
